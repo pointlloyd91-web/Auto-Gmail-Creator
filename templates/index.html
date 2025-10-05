@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Hub - Best Games Collection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>GameHub</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#games" class="nav-link">Games</a></li>
+                    <li><a href="#categories" class="nav-link">Categories</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                    <button class="btn-primary">Download</button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Discover Amazing Games</h1>
+                <p class="hero-subtitle">Play the best collection of games across all genres. Action, Adventure, Racing, and more!</p>
+                <div class="hero-actions">
+                    <button class="btn-large btn-primary">Browse Games</button>
+                    <button class="btn-large btn-secondary"><i class="fas fa-play"></i> Watch Trailer</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>100+</h3>
+                        <p>Games</p>
+                    </div>
+                    <div class="stat">
+                        <h3>500M+</h3>
+                        <p>Downloads</p>
+                    </div>
+                    <div class="stat">
+                        <h3>4.5★</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Games Section -->
+    <section class="featured-games">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Games</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="games-slider">
+                <button class="slider-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="slider-container">
+                    {% for game in featured_games %}
+                    <div class="featured-game-card">
+                        <div class="game-image">
+                            <img src="{{ game.image }}" alt="{{ game.title }}">
+                            <div class="game-overlay">
+                                <button class="play-btn"><i class="fas fa-play"></i></button>
+                            </div>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-header">
+                                <h3>{{ game.title }}</h3>
+                                <span class="category-badge">{{ game.category }}</span>
+                            </div>
+                            <div class="game-meta">
+                                <span class="rating"><i class="fas fa-star"></i> {{ game.rating }}</span>
+                                <span class="downloads"><i class="fas fa-download"></i> {{ game.downloads }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button class="slider-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Browse by Category</h2>
+            </div>
+            <div class="category-filter">
+                {% for category in categories %}
+                <button class="category-btn {% if category == 'All' %}active{% endif %}" data-category="{{ category }}">
+                    {{ category }}
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- All Games Section -->
+    <section id="games" class="all-games">
+        <div class="container">
+            <div class="section-header">
+                <h2>All Games</h2>
+                <div class="sort-options">
+                    <select class="sort-select">
+                        <option value="popular">Most Popular</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="newest">Newest</option>
+                        <option value="downloads">Most Downloaded</option>
+                    </select>
+                </div>
+            </div>
+            <div class="games-grid" id="games-grid">
+                {% for game in games %}
+                <div class="game-card" data-category="{{ game.category }}">
+                    <div class="game-thumbnail">
+                        <img src="{{ game.image }}" alt="{{ game.title }}">
+                        <div class="game-actions">
+                            <button class="action-btn"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                        <span class="new-badge">NEW</span>
+                    </div>
+                    <div class="game-details">
+                        <h3 class="game-title">{{ game.title }}</h3>
+                        <span class="game-category">{{ game.category }}</span>
+                        <div class="game-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-star"></i>
+                                <span>{{ game.rating }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-download"></i>
+                                <span>{{ game.downloads }}</span>
+                            </div>
+                        </div>
+                        <button class="btn-download">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="load-more">
+                <button class="btn-secondary">Load More Games</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Why Choose GameHub?</h2>
+                    <p>GameHub is your ultimate destination for discovering and downloading the best games. We curate a diverse collection of games across all genres, ensuring there's something for every type of gamer.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Free to Play</h4>
+                                <p>All games are free to download and play</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Regular Updates</h4>
+                                <p>New games added every week</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Safe & Secure</h4>
+                                <p>All games are verified and safe</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Cross-Platform</h4>
+                                <p>Play on any device</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&h=400&fit=crop" alt="Gaming">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter and never miss a new game release!</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-gamepad"></i>
+                        <span>GameHub</span>
+                    </div>
+                    <p>Your ultimate gaming destination. Discover, download, and play amazing games.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Games</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Action</a></li>
+                        <li><a href="#">Adventure</a></li>
+                        <li><a href="#">Racing</a></li>
+                        <li><a href="#">Puzzle</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GameHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
