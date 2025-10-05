@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <radialGradient id="r" cx="20%" cy="20%" r="80%">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#070a13"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#r)"/>
+  <g opacity="0.5">
+    <circle cx="180" cy="140" r="220" fill="#7c3aed"/>
+    <circle cx="1040" cy="520" r="260" fill="#06b6d4"/>
+  </g>
+  <rect x="80" y="80" width="1040" height="470" rx="32" fill="url(#g)" opacity="0.12"/>
+  <g transform="translate(120, 180)">
+    <text x="0" y="0" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="800" fill="#ffffff" letter-spacing="1">
+      Playverse — Instant Web Games
+    </text>
+    <text x="0" y="64" font-family="Inter, Arial, sans-serif" font-size="28" fill="#cbd5e1">
+      Play hundreds of games. No installs. Free forever.
+    </text>
+  </g>
+  <g transform="translate(960, 420)">
+    <rect x="0" y="0" width="140" height="140" rx="28" fill="url(#g)"/>
+    <circle cx="60" cy="70" r="18" fill="#0b1020"/>
+    <rect x="50" y="60" width="20" height="20" fill="#ffffff" rx="3"/>
+    <circle cx="105" cy="52" r="10" fill="#ffffff"/>
+    <circle cx="120" cy="70" r="10" fill="#ffffff"/>
+    <circle cx="105" cy="88" r="10" fill="#ffffff"/>
+    <circle cx="90" cy="70" r="10" fill="#ffffff"/>
+  </g>
+</svg>
